@@ -1,0 +1,19 @@
+﻿@model Employee
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Edit @Model.Name Employee</h1>
+<div asp-validation-summary="All"></div>
+@* this is for catch exception *@
+<form asp-action="Edit">
+    
+    <partial name="PartialViews/CreateEdit" />
+    <input class="btn btn-primary" type="submit" value="Submit" />
+    <a class="btn btn-light" asp-action="Index">Back To List</a>
+</form>
+@section ValidationScriptSection {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
+

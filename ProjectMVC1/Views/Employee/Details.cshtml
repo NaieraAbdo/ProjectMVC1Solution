@@ -1,0 +1,17 @@
+﻿@model Employee
+@{
+    ViewData["Title"] = "Create";
+}
+
+@{
+    int empid = Model.Id;
+}
+
+<h1>Create New Employee</h1>
+<br />
+   
+<partial name="PartialViews/DetailsDelete" />
+<a asp-action="Edit" asp-controller="Employee" asp-route-id="@empid" class="btn btn-secondary">Edit</a>
+    <a class="btn btn-light" asp-action="Index">Back To List</a>
+
+

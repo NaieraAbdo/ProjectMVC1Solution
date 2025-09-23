@@ -15,6 +15,7 @@ builder.Services.AddDbContext<ProjectMVC1DbContext>(Options =>
 });
 
 builder.Services.AddScoped<IDepartmentRepo, DepartmentRepo>();
+builder.Services.AddScoped<IEmployeeRepo, EmployeeRepo>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

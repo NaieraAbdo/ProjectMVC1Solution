@@ -17,6 +17,7 @@
                 <td>@Html.DisplayNameFor(e =>e.Name)</td>
                 <td>@Html.DisplayNameFor(e => e.Age)</td>
                 <td>@Html.DisplayNameFor(e => e.Salary)</td>
+                <td>@Html.DisplayNameFor(e => e.Department)</td>
                 <td>@Html.DisplayNameFor(e => e.Address)</td>
                 <td>@Html.DisplayNameFor(e => e.Email)</td>
                 <td>@Html.DisplayNameFor(e => e.PhoneNumber)</td>
@@ -35,6 +36,8 @@
                     <td>@emp.Name</td>
                     <td>@emp.Age</td>
                     <td>@Html.DisplayFor(E =>emp.Salary)</td>
+                    <td>@Html.DisplayFor(E => emp.Department.Name)</td>
+                    @* <td>@emp.Department.Name</td>  Error of this null refrence erroring*@
                     <td>@emp.Address</td>
                     <td>@Html.DisplayFor(E =>emp.Email)</td>
                     <td>@emp.PhoneNumber</td>

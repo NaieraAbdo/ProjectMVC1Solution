@@ -1,5 +1,7 @@
-﻿using ProjectMVC1.BLL.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using ProjectMVC1.BLL.Interfaces;
 using ProjectMVC1.DAL.Contexts;
+using ProjectMVC1.DAL.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +32,9 @@ namespace ProjectMVC1.BLL.Repositories
 
         public IEnumerable<T> GetAll()
         {
+            if(typeof(T) == typeof(Employee)){
+                return (IEnumerable<T>)dbContext.Employees.Include(e => e.Department);
+            }
             return dbContext.Set<T>().ToList(); //Error need constrain on T to be class
         }
 

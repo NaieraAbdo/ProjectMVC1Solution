@@ -8,10 +8,12 @@ namespace ProjectMVC1.PL.Controllers
     public class EmployeeController : Controller
     {
         private readonly IEmployeeRepo employeeRepo;
+        private readonly IDepartmentRepo departmentRepo;
 
-        public EmployeeController(IEmployeeRepo employeeRepo)
+        public EmployeeController(IEmployeeRepo employeeRepo,IDepartmentRepo departmentRepo)
         {
             this.employeeRepo = employeeRepo;
+            this.departmentRepo = departmentRepo;
         }
         public IActionResult Index()
         {
@@ -21,6 +23,7 @@ namespace ProjectMVC1.PL.Controllers
 
         public IActionResult Create()
         {
+            ViewBag.depts = departmentRepo.GetAll();
             return View();
         }
 

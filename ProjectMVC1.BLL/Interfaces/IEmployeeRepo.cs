@@ -10,6 +10,7 @@ namespace ProjectMVC1.BLL.Interfaces
     public interface IEmployeeRepo:IGenericRepo<Employee>
     {
         IQueryable<Employee> GetEmployeesByAddress(string address);
+        IQueryable<Employee> GetEmployeesByName(string name);
         ////Before IGenericRepo
         //IEnumerable<Employee> GetAll();
         //Employee GetById(int id);

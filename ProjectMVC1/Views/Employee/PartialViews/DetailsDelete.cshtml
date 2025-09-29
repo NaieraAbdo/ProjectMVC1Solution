@@ -1,9 +1,16 @@
-﻿@model Employee
+﻿@model EmployeeViewModel
+
+
+<div class="form-group">
+    <img src="~/Files/Images/@Model.ImageName" class="rounded"  width="100" height="100"/>
+    <input asp-for="ImageName" hidden />
+</div>
 
 <div class="form-group">
     <label class="col-form-label" asp-for="Name"></label>
     <input readonly class=" form-control" asp-for="Name" />
 </div>
+
 
 <div class="form-group">
     <label class="col-form-label" asp-for="Age"></label>

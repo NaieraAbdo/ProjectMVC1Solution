@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Employee>
+﻿@model IEnumerable<EmployeeViewModel>
 
 @{
     ViewData["Title"] = "Index";
@@ -6,6 +6,11 @@
 
 
 <a class="btn btn-success" asp-action="Create">Add New Employee</a>
+
+<form class="row offset-2 m-2 " asp-action="index"> 
+    <div class="col-8"><input class="form-control"  type="text" name="SearchValue" placeholder="EmPloyee's Name '" /></div>
+    <div class="col-4"><input class="btn btn-info"  type="submit" value="Search"/></div>
+</form>
 
 @if (Model.Count() > 0)
 {
@@ -15,6 +20,7 @@
         <thead>
             <tr>
                 <td>@Html.DisplayNameFor(e =>e.Name)</td>
+                <td>@Html.DisplayNameFor(e =>e.Image)</td>
                 <td>@Html.DisplayNameFor(e => e.Age)</td>
                 <td>@Html.DisplayNameFor(e => e.Salary)</td>
                 <td>@Html.DisplayNameFor(e => e.Department)</td>
@@ -34,6 +40,7 @@
             {
                 <tr>
                     <td>@emp.Name</td>
+                    <td><img src="~/Files/Images/@emp.ImageName"  class="rounded " height="40" width="40"/></td>
                     <td>@emp.Age</td>
                     <td>@Html.DisplayFor(E =>emp.Salary)</td>
                     <td>@Html.DisplayFor(E => emp.Department.Name)</td>

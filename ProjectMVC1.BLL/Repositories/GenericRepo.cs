@@ -18,16 +18,16 @@ namespace ProjectMVC1.BLL.Repositories
         {
             this.dbContext = dbContext;
         }
-        public int Add(T item)
+        public void Add(T item)
         {
             dbContext.Add(item);
-            return dbContext.SaveChanges();
+            //return dbContext.SaveChanges();
         }
 
-        public int Delete(T item)
+        public void Delete(T item)
         {
             dbContext.Remove(item);
-            return dbContext.SaveChanges();
+            //return dbContext.SaveChanges();
         }
 
         public IEnumerable<T> GetAll()
@@ -43,10 +43,10 @@ namespace ProjectMVC1.BLL.Repositories
            return dbContext.Set<T>().Find(id);
         }
 
-        public int Update(T item)
+        public void Update(T item)
         {
             dbContext.Update(item);
-            return dbContext.SaveChanges();
+            //return dbContext.SaveChanges();
         }
     }
 }

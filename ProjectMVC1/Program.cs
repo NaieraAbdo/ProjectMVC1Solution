@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 using ProjectMVC1.BLL.Interfaces;
 using ProjectMVC1.BLL.Repositories;
 using ProjectMVC1.DAL.Contexts;
+using ProjectMVC1.PL.MappingProfiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,8 @@ builder.Services.AddDbContext<ProjectMVC1DbContext>(Options =>
 
 builder.Services.AddScoped<IDepartmentRepo, DepartmentRepo>();
 builder.Services.AddScoped<IEmployeeRepo, EmployeeRepo>();
+builder.Services.AddAutoMapper(M =>M.AddProfile(new EmployeeProfile()));
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

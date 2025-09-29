@@ -1,12 +1,22 @@
-﻿@model Employee
+﻿@using ProjectMVC1.BLL.Interfaces
+@model EmployeeViewModel
+@inject IDepartmentRepo departmentRepo
 @{
-    var dept = new SelectList(@ViewBag.depts, "Id","Name");
+    var dept = new SelectList(departmentRepo.GetAll(), "Id","Name");
 }
+
+<input asp-for="ImageName" hidden />
 <div class="form-group">
     <label class="col-form-label" asp-for="Name"></label>
     <input class=" form-control" asp-for="Name" />
     <span class="text-danger" asp-validation-for="Name"></span>
 </div>
+
+<div class="form-group">
+    <label class="col-form-label" asp-for="Image"></label>
+    <input class=" form-control" asp-for="Image" />
+</div>
+
 
 <div class="form-group">
     <label class="col-form-label" asp-for="Age"></label>
@@ -19,6 +29,7 @@
     <input class=" form-control" asp-for="Salary" />
     <span class="text-danger" asp-validation-for="Salary"></span>
 </div>
+
 <div class="form-group">
     <label class="col-form-label" asp-for="Department"></label>
     <select class="form-control" asp-items="@dept" asp-for="DepartmentId">
@@ -39,8 +50,6 @@
     <input class=" form-control" asp-for="Email" />
     <span class="text-danger" asp-validation-for="Email"></span>
 </div>
-
-
 
 <div class="form-group">
     <label class="col-form-label" asp-for="PhoneNumber"></label>

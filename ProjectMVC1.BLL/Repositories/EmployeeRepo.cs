@@ -56,6 +56,11 @@ namespace ProjectMVC1.BLL.Repositories
         #endregion
         public IQueryable<Employee> GetEmployeesByAddress(string address)
            => dbContext.Employees.Where(e => e.Address == address);
-        
+
+        public IQueryable<Employee> GetEmployeesByName(string name)
+        => dbContext.Employees.Where(e => e.Name.ToLower().Contains(name.ToLower()));
+
+
+
     }
 }
